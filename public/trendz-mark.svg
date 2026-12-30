@@ -1,0 +1,10 @@
+<svg width="256" height="256" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trendz logo mark">
+  <!-- Ink square stamp with electric lime corner — brutalist editorial mark -->
+  <rect x="1" y="1" width="30" height="30" rx="3" fill="#1F1B16" />
+  <rect x="20" y="1" width="11" height="11" rx="0" fill="#A9EF29" />
+  <!-- Ascending trend bars -->
+  <path
+    d="M5 24 L5 19 L8 19 L8 24 Z M10 24 L10 15 L13 15 L13 24 Z M15 24 L15 11 L18 11 L18 24 Z M20 24 L20 16 L23 16 L23 24 Z M25 24 L25 14 L28 14 L28 24 Z"
+    fill="#F6F2E9"
+  />
+</svg>

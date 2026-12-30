@@ -1,0 +1,161 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --radius-2xl: 14px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-glow: var(--brand-glow);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-lime: var(--lime);
+}
+
+:root {
+  --radius: 6px;
+
+  /* Paper + ink editorial palette */
+  --paper: oklch(0.965 0.012 90);          /* warm cream */
+  --ink: oklch(0.18 0.015 60);             /* warm near-black */
+  --lime: oklch(0.86 0.22 130);            /* electric chartreuse */
+  --coral: oklch(0.72 0.16 35);            /* soft coral accent */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.985 0.008 90);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.99 0.005 90);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.92 0.015 85);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.93 0.012 85);
+  --muted-foreground: oklch(0.42 0.015 60);
+  --accent: oklch(0.92 0.04 130);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.22 28);
+  --destructive-foreground: var(--paper);
+  --border: oklch(0.18 0.015 60 / 14%);
+  --input: oklch(0.92 0.015 85);
+  --ring: var(--ink);
+  --brand: var(--ink);
+  --brand-foreground: var(--paper);
+  --brand-glow: var(--lime);
+
+  /* Reuse same utility names but with new aesthetic */
+  --gradient-brand: linear-gradient(180deg, var(--ink) 0%, oklch(0.28 0.02 60) 100%);
+  --gradient-mesh: none;
+  --shadow-glow: 4px 4px 0 var(--ink);
+  --shadow-card: 6px 6px 0 var(--ink);
+  --shadow-soft: 0 1px 0 oklch(0.18 0.015 60 / 8%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { background-color: var(--color-background); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    /* Subtle paper grain */
+    background-image:
+      radial-gradient(oklch(0.18 0.015 60 / 0.04) 1px, transparent 1px),
+      radial-gradient(oklch(0.18 0.015 60 / 0.025) 1px, transparent 1px);
+    background-size: 22px 22px, 11px 11px;
+    background-position: 0 0, 11px 11px;
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 400;
+  }
+}
+
+/* Brand text gradient — now a refined ink ramp with a lime underline feel */
+@utility text-gradient-brand {
+  background-image: linear-gradient(180deg, var(--ink) 0%, oklch(0.35 0.02 60) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+
+@utility bg-gradient-brand {
+  background-color: var(--ink);
+  color: var(--paper);
+  background-image: none;
+}
+
+/* Hand-drawn highlight under inline text */
+@utility hl-lime {
+  background-image: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  padding: 0 0.1em;
+}
+
+/* Brutalist offset card */
+@utility card-stamp {
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background-color: var(--card);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+@utility card-stamp-hover {
+  &:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 4px 4px 0 var(--ink); }
+  50%      { box-shadow: 4px 4px 0 var(--ink), 0 0 0 4px oklch(0.86 0.22 130 / 0.35); }
+}
+@utility animate-pulse-glow {
+  animation: pulse-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes ticker-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@utility animate-ticker {
+  animation: ticker-dot 1.4s ease-in-out infinite;
+}
